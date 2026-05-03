@@ -1,0 +1,112 @@
+@model ProyectoMVC.Models.WeatherModel
+
+@{
+    Layout = null;
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background: linear-gradient(135deg, #141e30, #243b55);
+    }
+
+    .weather-card {
+        width: 320px;
+        padding: 30px;
+        border-radius: 25px;
+
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(25px);
+
+        box-shadow:
+            0 10px 30px rgba(0, 0, 0, 0.4),
+            inset 0 0 10px rgba(255, 255, 255, 0.1);
+
+        text-align: center;
+        color: white;
+
+        transition: all 0.3s ease;
+    }
+
+    .weather-card:hover {
+        transform: scale(1.05);
+    }
+
+    .city {
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        opacity: 0.9;
+    }
+
+    .icono {
+        font-size: 65px;
+        margin: 20px 0;
+        filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
+    }
+
+    .temperatura {
+        font-size: 70px;
+        font-weight: 700;
+        margin: 10px 0;
+    }
+
+    .descripcion {
+        font-size: 18px;
+        opacity: 0.85;
+        margin-bottom: 15px;
+        text-transform: capitalize;
+    }
+
+    .extra {
+        margin-top: 10px;
+        font-size: 13px;
+        opacity: 0.6;
+    }
+
+   
+    .linea {
+        width: 60px;
+        height: 3px;
+        margin: 10px auto;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.4);
+    }
+</style>
+
+<div class="weather-card">
+
+    <div class="city">
+        @Model.Name
+    </div>
+
+    <div class="linea"></div>
+
+    <div class="icono">
+        @(Model.Description.ToLower().Contains("sun") ? "☀️" :
+          Model.Description.ToLower().Contains("cloud") ? "☁️" :
+          Model.Description.ToLower().Contains("rain") ? "🌧" :
+          "🌤")
+    </div>
+
+    <div class="temperatura">
+        @Model.Temp°
+    </div>
+
+    <div class="descripcion">
+        @Model.Description
+    </div>
+
+    <div class="extra">
+        Datos actualizados en tiempo real
+    </div>
+
+</div>
